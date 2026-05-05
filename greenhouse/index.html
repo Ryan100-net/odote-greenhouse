@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="67.jpeg" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Odotes Greenhouse & Irrigation Company</title>
+  <style>
+    :root {
+      --primary-color: #fff;
+      --secondary-color: #88c66d;
+      --white-color: #ffffff;
+      --dark-color: #222;
+      --font-size-xxl: 3rem;
+      --border-radius-m: 8px;
+      --font-weight-medium: 600;
+      --font-size-1: 1rem;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #e9f3ea;
+      color: var(--dark-color);
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #376f4c;
+      padding: 1rem 2rem;
+      color: white;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      margin: 0;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #b8ff9f;
+    }
+
+    .menu-buttons {
+      display: none;
+    }
+
+    #menu-open-button,
+    #menu-close-button {
+      font-size: 24px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero-section {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: calc(100vh - 80px);
+      color: white;
+      background-image: url('45.jpeg');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      animation: zoomIn 20s ease-in-out infinite alternate;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(34, 68, 32, 0.7));
+      z-index: 1;
+    }
+
+    .hero-details {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 40px;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .hero-details .title {
+      font-size: 3rem;
+      color: #9edc85;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .hero-details .tagline {
+      font-size: 1.5rem;
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    .hero-details .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-details .mission span {
+      color: #b8ff9f;
+      font-weight: bold;
+    }
+
+    .hero-details .region {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    .hero-details .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-details .button {
+      background-color: #88c66d;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .hero-details .button:hover {
+      background-color: transparent;
+      border: 2px solid #fff;
+      transform: scale(1.05);
+    }
+
+    .hero-details .button-outline {
+      background: transparent;
+      border: 2px solid #9edc85;
+      color: #9edc85;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .hero-details .button-outline:hover {
+      background-color: #9edc85;
+      color: #1b3a22;
+      transform: scale(1.05);
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    /* ===== Responsive ===== */
+    @media screen and (max-width: 900px) {
+      .menu-buttons {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(65, 135, 37, 0.95);
+        padding: 1rem;
+        z-index: 10;
+      }
+
+      body.show-mobile-menu .nav-menu {
+        display: flex;
+      }
+
+      .nav-menu .nav-link {
+        color: var(--white-color);
+        font-size: 1.2rem;
+        padding: 10px 0;
+      }
+
+      .hero-details .title {
+        font-size: 2.2rem;
+      }
+
+      .hero-details .tagline {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <h2 class="logo-text">
+          <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-label="Greenhouse Logo">
+            <g>
+              <rect x="6" y="12" width="20" height="14" rx="2" fill="#88c66d" stroke="#376f4c" stroke-width="2"/>
+              <polygon points="16,4 4,14 28,14" fill="#376f4c"/>
+              <rect x="13" y="18" width="6" height="8" fill="#fff" stroke="#376f4c" stroke-width="1"/>
+            </g>
+          </svg>
+          Odotes Greenhouse Irrigation
+        </h2>
+      </a>
+
+      <!-- Mobile Menu Buttons -->
+      <div class="menu-buttons">
+        <button id="menu-open-button" aria-label="Open Menu">☰</button>
+        <button id="menu-close-button" aria-label="Close Menu" style="display: none;">✖</button>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-details">
+      <h2 class="title">Odotes Greenhouse & Irrigation Company</h2>
+      <p class="tagline">Turning Spaces into Productive Places</p>
+      <p class="subtitle">Experts in horticulture and agronomy — delivering innovative, sustainable agricultural solutions.</p>
+      <p class="mission">Built to <span>Inspire</span>, <span>Innovate</span> &amp; <span>Elevate</span>.</p>
+      <p class="region">Serving Kenya & East Africa with advanced Greenhouse Systems & Irrigation Technologies.</p>
+      <p>Contact: +254799033171</p>
+      <div class="buttons">
+        <a href="services.html" class="button">Our Services</a>
+        <a href="contact.html" class="button-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JavaScript for Mobile Menu -->
+  <script>
+    const openBtn = document.getElementById('menu-open-button');
+    const closeBtn = document.getElementById('menu-close-button');
+    const body = document.body;
+
+    openBtn.addEventListener('click', () => {
+      body.classList.add('show-mobile-menu');
+      openBtn.style.display = 'none';
+      closeBtn.style.display = 'inline';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      body.classList.remove('show-mobile-menu');
+      openBtn.style.display = 'inline';
+      closeBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

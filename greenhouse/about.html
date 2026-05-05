@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="67.jpeg" type="image/x-icon">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Odotes Greenhouse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c7a36;
+            --bg-light: #f4f8f4;
+            --value-bg: #eafbea;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: #333;
+        }
+
+        .container {
+            max-width: 90%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-top: 1.5em;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .core-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .value {
+            background-color: var(--value-bg);
+            padding: 10px;
+            border-radius: 8px;
+            flex: 1 1 100%;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Responsive for larger screens */
+        @media (min-width: 600px) {
+            .container {
+                max-width: 600px;
+            }
+
+            .value {
+                flex: 1 1 30%;
+            }
+        }
+
+        .pdf-container {
+            margin-top: 20px;
+        }
+
+        .download-link {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .download-link:hover {
+            background: #1f5d28;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>About Us</h1>
+        <p>
+            Odotes Greenhouse and Irrigation Company is a forward-thinking agricultural enterprise specializing in the design, installation, and management of modern greenhouse structures and efficient irrigation systems.
+        </p>
+
+        <h2>What We Do</h2>
+        <ul>
+            <li>Boost productivity</li>
+            <li>Conserve water</li>
+            <li>Grow crops sustainably year-round</li>
+        </ul>
+
+        <h2>Our Mission</h2>
+        <p>
+            To cultivate sustainable, high-quality agricultural products that nourish communities.
+        </p>
+
+        <h2>Core Values</h2>
+        <div class="core-values">
+            <div class="value">Sustainability</div>
+            <div class="value">Innovation</div>
+            <div class="value">Community Support</div>
+        </div>
+
+        <h2>Company Profile</h2>
+        <div class="pdf-container">
+            <object data="company-profile.pdf" type="application/pdf" width="100%" height="600px">
+                <p>Your browser does not support PDFs.
+                <a href="company-profile.pdf">Download the PDF</a>.</p>
+            </object>
+            <a class="download-link" href="company-profile.pdf" download>📄 Download Company Profile</a>
+        </div>
+    </div>
+</body>
+</html>

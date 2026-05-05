@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="67.jpeg"type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Greenhouse Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #376f4c;
+      --accent: #88c66d;
+      --bg: #f6fff4;
+      --white: #fff;
+      --shadow: 0 2px 8px rgba(0,0,0,0.07);
+      --radius: 12px;
+    }
+    body {
+      background: var(--bg);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 1.5rem 0;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+    .intro {
+      max-width: 700px;
+      margin: 2rem auto 1rem auto;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      text-align: center;
+    }
+    .intro p {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+    }
+    .services {
+      max-width: 1100px;
+      margin: 2rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 4px 16px rgba(56,111,76,0.12);
+    }
+    .service-card img {
+      width: 220px;
+      height: 220px;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 8px rgba(56,111,76,0.10);
+      object-fit: cover;
+      background: #eaeaea;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+      aspect-ratio: 1/1;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .service-card img:hover {
+      box-shadow: 0 4px 24px rgba(56,111,76,0.18);
+    }
+    .service-card h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+    }
+    .service-card p {
+      font-size: 1rem;
+      color: #444;
+      margin: 0;
+    }
+    .contact-section {
+      max-width: 700px;
+      margin: 2rem auto;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      text-align: center;
+    }
+    .contact-section h3 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+    .contact-section p {
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-section a {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.7rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .contact-section a:hover {
+      background: #295c3a;
+    }
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: var(--white);
+      margin: auto;
+      padding: 1rem;
+      border-radius: 18px;
+      max-width: 90vw;
+      max-height: 90vh;
+      box-shadow: 0 8px 32px rgba(56,111,76,0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .modal-content img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 18px;
+      max-width: 90vw;
+      max-height: 70vh;
+      margin-bottom: 1rem;
+      background: #eaeaea;
+      aspect-ratio: 1/1;
+    }
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 2rem;
+      color: #376f4c;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    .close-modal:hover {
+      color: #88c66d;
+    }
+    @media (max-width: 600px) {
+      .intro, .contact-section {
+        padding: 1rem;
+      }
+      .services {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .service-card img {
+        width: 90vw;
+        height: 90vw;
+        max-width: 320px;
+        max-height: 320px;
+      }
+      .modal-content img {
+        width: 90vw;
+        height: 90vw;
+        max-width: 320px;
+        max-height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Services</h1>
+  </header>
+  <section class="intro">
+    <p>
+      We're passionate about making profit out of less. Our company aims to help our clients thrive by changing their farm and leveraging their unique strengths to build a personalized roadmap to success.
+    </p>
+    <p>
+      We're here to make your life easier. Talk to us so we can help!
+    </p>
+  </section>
+  <section class="services">
+    <div class="service-card">
+      <img src="36.jpeg" alt="Agronomy Support" class="service-img">
+      <h2>Agronomy Support</h2>
+      <p>Expert advice and ongoing support to optimize crop yields and farm management.</p>
+    </div>
+    <div class="service-card">
+      <img src="67.jpeg" alt="Greenhouse Installation" class="service-img">
+      <h2>Greenhouse Installation</h2>
+      <p>Professional setup of modern greenhouses tailored to your needs.</p>
+    </div>
+    <div class="service-card">
+      <img src="20.jpeg" alt="Irrigation Fixing" class="service-img">
+      <h2>Irrigation Fixing</h2>
+      <p>Installation and repair of efficient irrigation systems for healthy crops.</p>
+    </div>
+    <div class="service-card">
+      <img src="19.jpeg" alt="Soil Testing" class="service-img">
+      <h2>Soil Testing</h2>
+      <p>Comprehensive soil analysis to guide fertilization and planting decisions.</p>
+    </div>
+    <div class="service-card">
+      <img src="50.jpeg" alt="Water Testing" class="service-img">
+      <h2>Water Testing</h2>
+      <p>Ensure your water quality meets the standards for productive farming.</p>
+    </div>
+    <div class="service-card">
+      <img src="1.jpeg" alt="Solar Drier Making" class="service-img">
+      <h2>Solar Drier Making</h2>
+      <p>Custom solar driers for post-harvest processing and crop preservation.</p>
+    </div>
+    <div class="service-card">
+      <img src="94.jpeg" alt="Dam Liner Aligning" class="service-img">
+      <h2>Dam Liner Aligning</h2>
+      <p>Installation and maintenance of dam liners for water conservation.</p>
+    </div>
+    <div class="service-card">
+      <img src="94.jpeg" alt="Fish Pond Management" class="service-img">
+      <h2>Fish Pond Management</h2>
+      <p>Complete solutions for fish pond setup, maintenance, and productivity.</p>
+    </div>
+    <div class="service-card">
+      <img src="32.jpeg" alt="Shade House Construction" class="service-img">
+      <h2>Shade House Construction</h2>
+      <p>Design and build shade houses to protect crops and improve growth.</p>
+    </div>
+  </section>
+  <section class="contact-section">
+    <h3>Ready to transform your farm?</h3>
+    <p>Contact us today and let's build your success story together.</p>
+    <a href="contact.html">Talk to Us</a>
+  </section>
+
+  <!-- Modal for image popup -->
+  <div id="imgModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+      <img id="modalImg" src="" alt="Service Image">
+      <div id="modalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // filepath: c:\Users\fdr\Desktop\greenhouse\services.html
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const serviceImages = document.querySelectorAll('.service-img');
+
+    serviceImages.forEach(img => {
+      img.addEventListener('click', function() {
+        modal.style.display = 'flex';
+        modalImg.src = this.src;
+        modalImg.alt = this.alt;
+        modalCaption.textContent = this.alt;
+      });
+    });
+
+    closeModalBtn.onclick = function() {
+      modal.style.display = 'none';
+      modalImg.src = '';
+      modalCaption.textContent = '';
+    };
+
+    // Close modal when clicking outside modal content
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+        modalImg.src = '';
+        modalCaption.textContent = '';
+      }
+    };
+  </script>
+</body>
+</html>
